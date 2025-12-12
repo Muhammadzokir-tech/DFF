@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кнопки с JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .button {
+            margin: 10px;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .button:hover {
+            opacity: 0.9;
+        }
+        .button.minus {
+            background-color: #f44336;
+        }
+        .button.reset {
+            background-color: #ff9800;
+        }
+        #counter {
+            font-size: 32px;
+            margin: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+        .counter-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .counter-value {
+            min-width: 60px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .hidden {
+            display: none;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Демонстрация работы кнопок</h2>
+        
+        <!-- Блок счетчика -->
+        <div>
+            <h3>Счетчик с кнопками +/-</h3>
+            <div class="counter-controls">
+                <button class="button minus" id="btnMinus">- Минус</button>
+                <div class="counter-value" id="counter">0</div>
+                <button class="button" id="btnPlus">+ Плюс</button>
+            </div>
+            <button class="button reset" id="btnReset">Сбросить счетчик</button>
+        </div>
+        
+        <hr style="margin: 30px 0;">
+        
+        <!-- Другие кнопки -->
+        <div>
+            <h3>Другие функции</h3>
+            <button class="button" id="btnToggle">Спрятать/Показать текст</button>
+            <button class="button" id="btnAlert">Показать сообщение</button>
+        </div>
+        
+        <div id="textToHide" style="margin: 20px 0; padding: 15px; background-color: #f5f5f5; border-radius: 5px;">
+            Этот текст можно скрыть или показать с помощью кнопки выше
+        </div>
+        
+        <!-- Для вашего контента -->
+        <div style="margin-top: 40px; padding: 20px; background-color: #e8f5e9; border-radius: 8px;">
+            <h3>Ваш контент (интерактивный)</h3>
+            <p><strong>Абдулазиз</strong> <span style="color: #666;">сегодня в 10:04</span></p>
+            <p style="font-size: 18px;"><strong id="score">246 из 246</strong></p>
+            <p style="color: #007bff; cursor: pointer;" id="zyom">Зйом</p>
+            <p style="font-weight: bold; cursor: pointer;" id="smoka">Смока разу</p>
+            <p style="cursor: pointer;" id="vse">Вся открытая</p>
+        </div>
+    </div>
+
+    <script>
+        // === 1. СЧЕТЧИК С КНОПКАМИ +/- ===
+        let counterValue = 0;
+        const counterElement = document.getElementById('counter');
+        
+        // Кнопка ПЛЮС
+        document.getElementById('btnPlus').addEventListener('click', function() {
+            counterValue++;
+            updateCounter();
+        });
+        
+        // Кнопка МИНУС
+        document.getElementById('btnMinus').addEventListener('click', function() {
+            counterValue--;
+            updateCounter();
+        });
+        
+        // Кнопка СБРОС
+        document.getElementById('btnReset').addEventListener('click', function() {
+            counterValue = 0;
+            updateCounter();
+        });
+        
+        // Функция обновления счетчика
